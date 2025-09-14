@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeSync — AI Personal Organizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* Happy family background */
+  body {
+    background: url('https://images.pexels.com/photos/325521/pexels-photo-325521.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 20px;
+    background: rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 2;
+  }
+
+  header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3em;
+    margin: 0;
+  }
+
+  #dailyTip {
+    text-align: center;
+    font-size: 1.2em;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    max-width: 800px;
+    z-index: 2;
+    position: relative;
+  }
+
+  section.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .feature-card {
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+    width: 250px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    text-align: center;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-10px);
+  }
+
+  /* Title disappears smoothly */
+  .feature-card h3 {
+    margin: 0;
+    z-index: 1;
+    transition: opacity 0.4s;
+  }
+
+  .feature-card span.description {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    opacity: 0;
+    text-align: center;
+    font-size: 0.95em;
+    color: #fff;
+    transition: opacity 0.4s, transform 0.4s;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+
+  .feature-card:hover h3 {
+    opacity: 0;
+  }
+
+  .feature-card:hover span.description {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  section.form-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  iframe {
+    width: 100%;
+    height: 900px;
+    border: none;
+    border-radius: 10px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Floating AI assistant */
+  .ai-image {
+    width: 100px;
+    height: 100px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/8/83/Robot_icon.svg') no-repeat center/contain;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 3;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @media(max-width: 800px){
+    section.features {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LifeSync</h1>
+</header>
+
+<div id="dailyTip">Loading tip...</div>
+
+<section class="features">
+  <div class="feature-card">
+    <h3>Smart Scheduling</h3>
+    <span class="description">Prioritizes tasks automatically so you never miss an important activity.</span>
+  </div>
+  <div class="feature-card">
+    <h3>Health Tracking</h3>
+    <span class="description">Monitor workouts, diet, and sleep to maintain a balanced lifestyle.</span>
+  </div>
+  <div class="feature-card">
+    <h3>Adaptive Routines</h3>
+    <span class="description">Adjusts plans in real-time when unexpected events occur, keeping you on track.</span>
+  </div>
+</section>
+
+<section class="form-section">
+  <h2 style="text-align:center; color:#fff;">Join Early Access</h2>
+  <p style="text-align:center;">Sign up below to be among the first to try LifeSync:</p>
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeeRdfLjnuIXyAdpGkktn4EMt2MRnBRwFb5hhS6a17FVjyZfw/viewform?embedded=true">
+    Loading…
+  </iframe>
+</section>
+
+<div class="ai-image" title="Hi! Ready to organize your day?"></div>
+
+<footer>
+  &copy; <span id="year"></span> LifeSync. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Daily tips
+  const tips = [
+    "Drink water before your workout.",
+    "Prioritize your hardest task first.",
+    "Take short breaks to stay productive.",
+    "Reflect on your day every evening.",
+    "Plan tomorrow's top 3 tasks tonight."
+  ];
+  let tipIndex = 0;
+  const tipElement = document.getElementById("dailyTip");
+  tipElement.textContent = tips[tipIndex];
+  setInterval(() => {
+    tipIndex = (tipIndex + 1) % tips.length;
+    tipElement.textContent = tips[tipIndex];
+  }, 5000);
+</script>
+
+</body>
+</html>
